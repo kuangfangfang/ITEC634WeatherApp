@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ITEC634WeatherApp.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,20" Spacing="18">
+            <Label Text="Weather Forecast" FontAttributes="Bold" FontSize="22" HorizontalOptions="Center" />
+
+            <Entry Placeholder="Enter city" Text="{Binding City}" />
+            <Button Text="Search" Command="{Binding SearchCommand}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Frame Padding="12" CornerRadius="8" BackgroundColor="#F0F0F0">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Temperature" FontAttributes="Bold" />
+                    <Label Text="{Binding Temperature}" FontSize="18" />
+                    <Label Text="{Binding Condition}" FontSize="16" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
